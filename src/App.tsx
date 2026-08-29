@@ -218,7 +218,7 @@ export default function App() {
           <div ref={boardRef} className="export-root">
             <header className="masthead">
               <div>
-                <h1>Matt's model ranker</h1>
+                <h1>King Lollipop's ranking</h1>
                 <p className="subtitle">my opinion, not a benchmark</p>
               </div>
               <p className="byline">Matt Schwartz · @MrKingLollipop</p>

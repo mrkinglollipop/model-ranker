@@ -2,7 +2,7 @@ import { defaultState, type AppState, type Layout, type Model } from "./models.t
 import { isLaneId } from "./models.ts";
 import { sanitizeState } from "./state.ts";
 
-export const STORAGE_KEY = "matts-model-ranker.v4";
+export const STORAGE_KEY = "king-lollipop-ranking.v5";
 
 type StoredState = {
   v: 1;

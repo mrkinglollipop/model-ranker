@@ -47,12 +47,25 @@ const GOOGLE = { lab: "Google", accent: "#8ab4f8", ink: "#0b1220" };
 const META = { lab: "Meta", accent: "#0668e1", ink: "#f3f8ff" };
 const TINKER = { lab: "Thinking Machines", accent: "#e07a5f", ink: "#1a0e0c" };
 
+const LAB_LOGO: Record<string, string> = {
+  Anthropic: "/logos/anthropic.svg",
+  OpenAI: "/logos/openai.svg",
+  DeepSeek: "/logos/deepseek.svg",
+  Moonshot: "/logos/moonshot.svg",
+  xAI: "/logos/xai.svg",
+  Zhipu: "/logos/zhipu.svg",
+  Cursor: "/logos/cursor.svg",
+  Google: "/logos/google.svg",
+  Meta: "/logos/meta.svg",
+  "Thinking Machines": "/logos/tinker.svg",
+};
+
 function seed(
   partial: Omit<Model, "custom" | "logoUrl"> & { custom?: boolean; logoUrl?: string | null },
 ): Model {
   return {
     custom: false,
-    logoUrl: null,
+    logoUrl: LAB_LOGO[partial.lab] ?? null,
     ...partial,
   };
 }
@@ -88,9 +101,9 @@ export const SEED_MODELS: Model[] = [
   }),
   seed({
     id: "claude-haiku",
-    name: "Claude Haiku",
-    shortName: "Haiku",
-    initials: "Hk",
+    name: "Claude Haiku 4.5",
+    shortName: "Haiku 4.5",
+    initials: "H4",
     ...ANTHROPIC,
   }),
   seed({
@@ -223,7 +236,7 @@ export const MATT_RANKING: Record<TierId, readonly string[]> = {
   a: ["claude-opus-5"],
   b: ["grok-4.6", "claude-sonnet-5", "claude-opus-4.8", "cursor-composer-2.5"],
   c: ["kimi-k3", "grok-4.5"],
-  d: [],
+  d: ["gemini-3.1-pro"],
   f: ["claude-haiku", "glm-5.2", "gemini-3.5-flash"],
 };
 
