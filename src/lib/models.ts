@@ -73,10 +73,24 @@ export const SEED_MODELS: Model[] = [
     ...ANTHROPIC,
   }),
   seed({
+    id: "claude-opus-4.8",
+    name: "Claude Opus 4.8",
+    shortName: "Opus 4.8",
+    initials: "O4",
+    ...ANTHROPIC,
+  }),
+  seed({
     id: "claude-sonnet-5",
     name: "Claude Sonnet 5",
     shortName: "Sonnet 5",
     initials: "S5",
+    ...ANTHROPIC,
+  }),
+  seed({
+    id: "claude-haiku",
+    name: "Claude Haiku",
+    shortName: "Haiku",
+    initials: "Hk",
     ...ANTHROPIC,
   }),
   seed({
@@ -129,10 +143,24 @@ export const SEED_MODELS: Model[] = [
     ...XAI,
   }),
   seed({
+    id: "grok-4.5",
+    name: "Grok 4.5",
+    shortName: "Grok 4.5",
+    initials: "45",
+    ...XAI,
+  }),
+  seed({
     id: "glm-5.3",
     name: "GLM 5.3",
     shortName: "GLM 5.3",
     initials: "G5",
+    ...ZHIPU,
+  }),
+  seed({
+    id: "glm-5.2",
+    name: "GLM 5.2",
+    shortName: "GLM 5.2",
+    initials: "52",
     ...ZHIPU,
   }),
   seed({
@@ -181,6 +209,17 @@ export const SEED_MODELS: Model[] = [
 
 export const SEED_IDS = SEED_MODELS.map((model) => model.id);
 
+/** Matt's placements, left to right. Only models he named. */
+export const MATT_RANKING: Record<TierId, readonly string[]> = {
+  splus: ["claude-fable-5"],
+  s: ["gpt-5.6-sol"],
+  a: ["claude-opus-5"],
+  b: ["grok-4.6", "claude-sonnet-5", "claude-opus-4.8"],
+  c: ["kimi-k3", "grok-4.5"],
+  d: [],
+  f: ["claude-haiku", "glm-5.2"],
+};
+
 export function emptyLayout(modelIds: readonly string[]): Layout {
   return {
     splus: [],
@@ -194,10 +233,22 @@ export function emptyLayout(modelIds: readonly string[]): Layout {
   };
 }
 
+export function rankedLayout(modelIds: readonly string[]): Layout {
+  const known = new Set(modelIds);
+  const placed = new Set<string>();
+  const layout = emptyLayout([]);
+  for (const tier of TIERS) {
+    layout[tier] = MATT_RANKING[tier].filter((id) => known.has(id));
+    for (const id of layout[tier]) placed.add(id);
+  }
+  layout.pool = modelIds.filter((id) => !placed.has(id));
+  return layout;
+}
+
 export function defaultState(): AppState {
   return {
     models: SEED_MODELS.map((model) => ({ ...model })),
-    layout: emptyLayout(SEED_IDS),
+    layout: rankedLayout(SEED_IDS),
   };
 }
 

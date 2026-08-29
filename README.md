@@ -2,7 +2,7 @@
 
 Personal drag-and-drop tier list. I rank frontier models the way I actually feel about them, not how a leaderboard says I should.
 
-Tiers are S+, S, A, B, C, D, F. Everything starts unranked. Nothing is pre-placed.
+Tiers are S+, S, A, B, C, D, F. The board starts on my ranking. Tiles I did not place sit in Unranked.
 
 ## Run it
 
@@ -21,7 +21,7 @@ npm run preview
 
 Static build. No login, no backend, no analytics. The ranking lives in `localStorage`. Copy link encodes the current board in the URL. PNG dumps the board for a post.
 
-Reset sends every tile back to unranked. Models I added stay unless I confirm a wipe.
+Reset restores my ranking. Models I added stay unless I confirm a wipe.
 
 ## Stack
 

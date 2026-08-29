@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  MATT_RANKING,
   SEED_IDS,
   SEED_MODELS,
   defaultState,
@@ -11,18 +12,20 @@ import {
   findLane,
   moveToLane,
   noneRanked,
-  resetToUnranked,
+  resetToDefault,
   sanitizeState,
   upsertModel,
 } from "./state.ts";
 
 describe("default ranking", () => {
-  it("starts with every seed model unranked and none extra", () => {
+  it("starts on Matt's placements and leaves unnamed models unranked", () => {
     const state = defaultState();
     expect(state.models.map((model) => model.name)).toEqual([
       "Claude Fable 5",
       "Claude Opus 5",
+      "Claude Opus 4.8",
       "Claude Sonnet 5",
+      "Claude Haiku",
       "GPT-5.6 Sol",
       "GPT-5.6 Terra",
       "GPT-5.6 Luna",
@@ -30,7 +33,9 @@ describe("default ranking", () => {
       "DeepSeek V4 Pro",
       "Kimi K3",
       "Grok 4.6",
+      "Grok 4.5",
       "GLM 5.3",
+      "GLM 5.2",
       "Cursor Composer 2.5",
       "Gemini 3.7 Flash",
       "Gemini 3.1 Pro",
@@ -38,9 +43,30 @@ describe("default ranking", () => {
       "Inkling",
       "Inkling-Small",
     ]);
-    expect(state.layout.pool).toEqual(SEED_IDS);
-    expect(noneRanked(state.layout)).toBe(true);
-    expect(SEED_MODELS).toHaveLength(17);
+    expect(state.layout.splus).toEqual([...MATT_RANKING.splus]);
+    expect(state.layout.s).toEqual([...MATT_RANKING.s]);
+    expect(state.layout.a).toEqual([...MATT_RANKING.a]);
+    expect(state.layout.b).toEqual([...MATT_RANKING.b]);
+    expect(state.layout.c).toEqual([...MATT_RANKING.c]);
+    expect(state.layout.d).toEqual([]);
+    expect(state.layout.f).toEqual([...MATT_RANKING.f]);
+    expect(state.layout.pool).toEqual([
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+      "deepseek-v4-flash",
+      "deepseek-v4-pro",
+      "glm-5.3",
+      "cursor-composer-2.5",
+      "gemini-3.7-flash",
+      "gemini-3.1-pro",
+      "muse-spark",
+      "inkling",
+      "inkling-small",
+    ]);
+    expect(state.layout.f).not.toContain("glm-5.3");
+    expect(noneRanked(state.layout)).toBe(false);
+    expect(SEED_MODELS).toHaveLength(21);
+    expect(SEED_IDS).toHaveLength(21);
   });
 });
 
@@ -80,13 +106,13 @@ describe("sanitizeState", () => {
   });
 });
 
-describe("resetToUnranked", () => {
-  it("returns every tile to the pool and keeps custom models", () => {
+describe("resetToDefault", () => {
+  it("restores Matt's ranking and keeps custom models in the pool", () => {
     const custom = newCustomModel({ name: "Ox", logoUrl: null });
     let state = defaultState();
     state = {
       ...state,
-      layout: moveToLane(state.layout, "claude-fable-5", "splus", "splus"),
+      layout: moveToLane(state.layout, "claude-fable-5", "f", "f"),
     };
     state = upsertModel(state, custom);
     state = {
@@ -94,9 +120,11 @@ describe("resetToUnranked", () => {
       layout: moveToLane(state.layout, custom.id, "s", "s"),
     };
 
-    const reset = resetToUnranked(state, false);
-    expect(noneRanked(reset.layout)).toBe(true);
+    const reset = resetToDefault(state, false);
+    expect(reset.layout.splus).toEqual(["claude-fable-5"]);
+    expect(reset.layout.s).toEqual(["gpt-5.6-sol"]);
     expect(reset.layout.pool).toContain(custom.id);
+    expect(reset.layout.s).not.toContain(custom.id);
     expect(reset.models.some((model) => model.id === custom.id)).toBe(true);
   });
 
@@ -105,9 +133,10 @@ describe("resetToUnranked", () => {
     let state = deleteModel(defaultState(), "claude-fable-5");
     state = upsertModel(state, custom);
 
-    const wiped = resetToUnranked(state, true);
+    const wiped = resetToDefault(state, true);
     expect(wiped.models.some((model) => model.custom)).toBe(false);
     expect(wiped.models.map((model) => model.id)).toEqual(SEED_IDS);
-    expect(noneRanked(wiped.layout)).toBe(true);
+    expect(wiped.layout.splus).toEqual(["claude-fable-5"]);
+    expect(noneRanked(wiped.layout)).toBe(false);
   });
 });

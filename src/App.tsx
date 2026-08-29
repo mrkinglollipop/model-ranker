@@ -34,7 +34,7 @@ import {
   modelMap,
   moveToLane,
   reorderInLane,
-  resetToUnranked,
+  resetToDefault,
   upsertModel,
 } from "./lib/state.ts";
 
@@ -290,22 +290,22 @@ export default function App() {
 
       {confirm.kind === "reset" ? (
         <ConfirmDialog
-          title="Send every tile back to unranked?"
+          title="Restore my ranking?"
           body={
             hasCustomModels(state)
-              ? "I keep models I added. Wipe those only if you mean it."
-              : "Seed models come back. Nothing stays in a tier."
+              ? "Named tiles go back where I put them. Models I added stay in the pool unless you wipe them."
+              : "Named tiles go back where I put them. Unranked stays unranked."
           }
-          confirmLabel="Unrank"
+          confirmLabel="Restore"
           extraLabel={hasCustomModels(state) ? "Wipe what I added" : undefined}
           onConfirm={() => {
-            setState((prev) => resetToUnranked(prev, false));
+            setState((prev) => resetToDefault(prev, false));
             setConfirm({ kind: "closed" });
           }}
           onExtra={
             hasCustomModels(state)
               ? () => {
-                  setState((prev) => resetToUnranked(prev, true));
+                  setState((prev) => resetToDefault(prev, true));
                   setConfirm({ kind: "closed" });
                 }
               : undefined
@@ -326,7 +326,7 @@ export default function App() {
       ) : null}
 
       <p className="seed-note" data-export="skip">
-        {state.models.length} models on the board. I did not pre-rank them.
+        This is my ranking. Unranked means I have not placed it.
       </p>
     </div>
   );

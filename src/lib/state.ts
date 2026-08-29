@@ -3,6 +3,7 @@ import {
   SEED_MODELS,
   emptyLayout,
   isLaneId,
+  rankedLayout,
   type AppState,
   type LaneId,
   type Layout,
@@ -108,7 +109,7 @@ export function reorderInLane(
   return next;
 }
 
-export function resetToUnranked(
+export function resetToDefault(
   state: AppState,
   wipeCustom: boolean,
 ): AppState {
@@ -121,7 +122,7 @@ export function resetToUnranked(
   ];
   return {
     models,
-    layout: emptyLayout(models.map((model) => model.id)),
+    layout: rankedLayout(models.map((model) => model.id)),
   };
 }
 

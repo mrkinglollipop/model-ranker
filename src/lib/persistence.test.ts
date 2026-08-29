@@ -8,17 +8,18 @@ describe("persistence", () => {
     let state = defaultState();
     state = {
       ...state,
-      layout: moveToLane(state.layout, "muse-spark", "c", "c"),
+      layout: moveToLane(state.layout, "muse-spark", "d", "d"),
     };
     const raw = dumpState(state);
     const loaded = loadState(raw);
-    expect(loaded.layout.c).toEqual(["muse-spark"]);
+    expect(loaded.layout.d).toEqual(["muse-spark"]);
     expect(noneRanked(loaded.layout)).toBe(false);
   });
 
-  it("falls back to an unranked board on junk", () => {
+  it("falls back to Matt's ranking on junk", () => {
     const loaded = loadState("{not json");
-    expect(loaded.layout.pool).toEqual(defaultState().layout.pool);
-    expect(noneRanked(loaded.layout)).toBe(true);
+    expect(loaded.layout.splus).toEqual(defaultState().layout.splus);
+    expect(loaded.layout.f).toEqual(["claude-haiku", "glm-5.2"]);
+    expect(noneRanked(loaded.layout)).toBe(false);
   });
 });

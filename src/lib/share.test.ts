@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { defaultState } from "./models.ts";
-import { moveToLane, resetToUnranked, upsertModel } from "./state.ts";
-import { newCustomModel } from "./models.ts";
+import { defaultState, emptyLayout, newCustomModel } from "./models.ts";
+import { moveToLane, resetToDefault, upsertModel } from "./state.ts";
 import {
   buildShareUrl,
   decodeShare,
@@ -21,12 +20,15 @@ describe("share codec", () => {
     let state = defaultState();
     state = {
       ...state,
-      layout: moveToLane(state.layout, "claude-fable-5", "splus", "splus"),
+      layout: {
+        ...emptyLayout(state.models.map((model) => model.id)),
+        splus: ["claude-fable-5"],
+        s: ["gpt-5.6-sol"],
+      },
     };
-    state = {
-      ...state,
-      layout: moveToLane(state.layout, "gpt-5.6-sol", "s", "s"),
-    };
+    state.layout.pool = state.layout.pool.filter(
+      (id) => id !== "claude-fable-5" && id !== "gpt-5.6-sol",
+    );
     state = upsertModel(state, custom);
     state = {
       ...state,
@@ -65,7 +67,7 @@ describe("share codec", () => {
     let state = defaultState();
     state = {
       ...state,
-      layout: moveToLane(state.layout, "kimi-k3", "b", "b"),
+      layout: moveToLane(state.layout, "muse-spark", "d", "d"),
     };
     const url = buildShareUrl("https://example.com", "/rank/", state);
     const parsed = new URL(url);
@@ -74,15 +76,18 @@ describe("share codec", () => {
     expect(share).not.toBeNull();
     if (!share) return;
     const restored = fromCompactShare(share);
-    expect(restored.layout.b).toEqual(["kimi-k3"]);
+    expect(restored.layout.d).toEqual(["muse-spark"]);
     expect(stripShareSearch(parsed.search)).toBe("");
   });
 
-  it("keeps unranked default when compact layout is empty", () => {
+  it("treats an empty compact layout as fully unranked", () => {
     const restored = fromCompactShare({ v: 1, l: {} });
-    expect(resetToUnranked(restored, true).layout.pool).toEqual(
-      defaultState().layout.pool,
+    expect(restored.layout.splus).toEqual([]);
+    expect(restored.layout.pool).toEqual(
+      defaultState().models.map((model) => model.id),
     );
-    expect(restored.layout.pool).toEqual(defaultState().layout.pool);
+    const reset = resetToDefault(restored, true);
+    expect(reset.layout.splus).toEqual(["claude-fable-5"]);
+    expect(reset.layout.f).toEqual(["claude-haiku", "glm-5.2"]);
   });
 });
