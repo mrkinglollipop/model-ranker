@@ -19,7 +19,7 @@ describe("persistence", () => {
   it("falls back to Matt's ranking on junk", () => {
     const loaded = loadState("{not json");
     expect(loaded.layout.splus).toEqual(defaultState().layout.splus);
-    expect(loaded.layout.f).toEqual(["claude-haiku", "glm-5.2"]);
+    expect(loaded.layout.f).toEqual(["claude-haiku", "glm-5.2", "gemini-3.5-flash"]);
     expect(noneRanked(loaded.layout)).toBe(false);
   });
 });

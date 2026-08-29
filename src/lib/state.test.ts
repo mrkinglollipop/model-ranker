@@ -37,6 +37,7 @@ describe("default ranking", () => {
       "GLM 5.3",
       "GLM 5.2",
       "Cursor Composer 2.5",
+      "Gemini 3.5 Flash",
       "Gemini 3.7 Flash",
       "Gemini 3.1 Pro",
       "Muse Spark",
@@ -56,7 +57,6 @@ describe("default ranking", () => {
       "deepseek-v4-flash",
       "deepseek-v4-pro",
       "glm-5.3",
-      "cursor-composer-2.5",
       "gemini-3.7-flash",
       "gemini-3.1-pro",
       "muse-spark",
@@ -64,9 +64,21 @@ describe("default ranking", () => {
       "inkling-small",
     ]);
     expect(state.layout.f).not.toContain("glm-5.3");
+    expect(state.layout.f).not.toContain("gemini-3.7-flash");
+    expect(state.layout.f).not.toContain("gemini-3.1-pro");
+    expect(state.layout.b).toEqual([
+      "grok-4.6",
+      "claude-sonnet-5",
+      "claude-opus-4.8",
+      "cursor-composer-2.5",
+    ]);
+    expect(state.layout.pool).not.toContain("cursor-composer-2.5");
+    expect(state.layout.pool).not.toContain("gemini-3.5-flash");
+    expect(state.layout.pool).toContain("gemini-3.7-flash");
+    expect(state.layout.pool).toContain("gemini-3.1-pro");
     expect(noneRanked(state.layout)).toBe(false);
-    expect(SEED_MODELS).toHaveLength(21);
-    expect(SEED_IDS).toHaveLength(21);
+    expect(SEED_MODELS).toHaveLength(22);
+    expect(SEED_IDS).toHaveLength(22);
   });
 });
 

@@ -171,6 +171,13 @@ export const SEED_MODELS: Model[] = [
     ...CURSOR,
   }),
   seed({
+    id: "gemini-3.5-flash",
+    name: "Gemini 3.5 Flash",
+    shortName: "3.5 Flash",
+    initials: "G3",
+    ...GOOGLE,
+  }),
+  seed({
     id: "gemini-3.7-flash",
     name: "Gemini 3.7 Flash",
     shortName: "3.7 Flash",
@@ -214,10 +221,10 @@ export const MATT_RANKING: Record<TierId, readonly string[]> = {
   splus: ["claude-fable-5"],
   s: ["gpt-5.6-sol"],
   a: ["claude-opus-5"],
-  b: ["grok-4.6", "claude-sonnet-5", "claude-opus-4.8"],
+  b: ["grok-4.6", "claude-sonnet-5", "claude-opus-4.8", "cursor-composer-2.5"],
   c: ["kimi-k3", "grok-4.5"],
   d: [],
-  f: ["claude-haiku", "glm-5.2"],
+  f: ["claude-haiku", "glm-5.2", "gemini-3.5-flash"],
 };
 
 export function emptyLayout(modelIds: readonly string[]): Layout {

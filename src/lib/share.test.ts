@@ -88,6 +88,6 @@ describe("share codec", () => {
     );
     const reset = resetToDefault(restored, true);
     expect(reset.layout.splus).toEqual(["claude-fable-5"]);
-    expect(reset.layout.f).toEqual(["claude-haiku", "glm-5.2"]);
+    expect(reset.layout.f).toEqual(["claude-haiku", "glm-5.2", "gemini-3.5-flash"]);
   });
 });
