@@ -2,7 +2,6 @@ import {
   DndContext,
   DragOverlay,
   PointerSensor,
-  closestCorners,
   useSensor,
   useSensors,
   type DragEndEvent,
@@ -13,9 +12,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pool, TierRow } from "./components/Board.tsx";
 import { ConfirmDialog, ModelModal } from "./components/Dialogs.tsx";
 import { TileFace } from "./components/TileFace.tsx";
+import { boardCollision } from "./lib/collision.ts";
 import { downloadBoardPng } from "./lib/exportPng.ts";
 import {
-  SEED_MODELS,
   TIERS,
   newCustomModel,
   type AppState,
@@ -208,7 +207,8 @@ export default function App() {
     <div className="page">
       <DndContext
         sensors={sensors}
-        collisionDetection={closestCorners}
+        collisionDetection={boardCollision}
+        autoScroll={false}
         onDragStart={handleDragStart}
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
@@ -326,7 +326,7 @@ export default function App() {
       ) : null}
 
       <p className="seed-note" data-export="skip">
-        {SEED_MODELS.length} models from late August 2026. I did not pre-rank them.
+        {state.models.length} models on the board. I did not pre-rank them.
       </p>
     </div>
   );

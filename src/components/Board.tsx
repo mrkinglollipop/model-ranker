@@ -13,7 +13,7 @@ export function TierRow({ tier, ids, models, onEdit }: TierRowProps) {
   const meta = TIER_META[tier];
 
   return (
-    <div className="tier-row">
+    <DroppableLane id={tier} items={ids} className="tier-row">
       <div
         className="tier-label"
         style={{ background: meta.color, color: meta.ink }}
@@ -21,14 +21,14 @@ export function TierRow({ tier, ids, models, onEdit }: TierRowProps) {
       >
         {meta.label}
       </div>
-      <DroppableLane id={tier} items={ids} className="tier-drop">
+      <div className="tier-drop">
         {ids.map((id) => {
           const model = models.get(id);
           if (!model) return null;
           return <SortableTile key={id} model={model} onEdit={onEdit} />;
         })}
-      </DroppableLane>
-    </div>
+      </div>
+    </DroppableLane>
   );
 }
 
@@ -44,7 +44,7 @@ export function Pool({ ids, models, onEdit, onAdd }: PoolProps) {
     <section className="pool">
       <div className="pool-heading">
         <h2>Unranked</h2>
-        <p>Drag a tile onto a row. Double-click to edit.</p>
+        <p data-export="skip">Drag a tile onto a row. Double-click to edit.</p>
       </div>
       <DroppableLane id={"pool" satisfies LaneId} items={ids} className="pool-drop">
         {ids.map((id) => {

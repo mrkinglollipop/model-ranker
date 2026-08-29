@@ -126,6 +126,10 @@ input {
   border-bottom: 0;
 }
 
+.tier-row.is-over .tier-drop {
+  background: #242428;
+}
+
 .tier-label {
   flex: 0 0 56px;
   display: flex;
@@ -148,7 +152,6 @@ input {
   min-height: 88px;
 }
 
-.tier-drop.is-over,
 .pool-drop.is-over {
   background: #242428;
 }
